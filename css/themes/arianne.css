@@ -1,0 +1,50 @@
+/* =========================================================
+   Thème d'Ariane : bordeaux et doré, clair ou sombre selon le téléphone
+   ========================================================= */
+:root {
+  --bg: #fbf1ea;
+  --bg-2: #f4dcd6;
+  --card: #fffaf6;
+  --ink: #4a2326;
+  --soft: #8a5a5c;
+  --accent: #a8323e;
+  --gold: #b8863b;
+  --door: #c4515c;
+  --door-2: #a8323e;
+  --lock: #d9b7b3;
+  --shadow: rgba(120, 40, 50, .18);
+
+  /* Fond */
+  --page-top: #e9b3b5;
+  --page-bottom: #fbf1ea;
+  --glow-1: #d4a24c;   /* étoiles dorées */
+  --glow-2: #c4515c;   /* étoiles et halos bordeaux */
+  --orb-opacity: .45;
+
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-text: "Quicksand", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #2a1217;
+    --bg-2: #3d1a22;
+    --card: #3a1b22;
+    --ink: #f6e6dc;
+    --soft: #d3aaa6;
+    --accent: #e58a93;
+    --gold: #e5b86a;
+    --door: #8f2f3b;
+    --door-2: #6e222d;
+    --lock: #5a2c34;
+    --shadow: rgba(0, 0, 0, .45);
+
+    --page-top: #6a1f2e;
+    --page-bottom: #1f0b10;
+    --glow-1: #f0c674;
+    --glow-2: #e5707e;
+    --orb-opacity: .3;
+
+    color-scheme: dark;
+  }
+}

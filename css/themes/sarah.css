@@ -1,0 +1,54 @@
+/* =========================================================
+   Thème de Sarah : rose, festif et mystérieux.
+   Toujours sombre (nuit prune, rose vif, touches dorées).
+   ========================================================= */
+:root {
+  --bg: #16070f;
+  --bg-2: #3d0f33;
+  --card: #2a0c22;
+  --ink: #fde7f1;
+  --soft: #d9a3c3;
+  --accent: #ff4fa3;
+  --gold: #f2c46d;
+  --door: #e0458f;
+  --door-2: #7c1652;
+  --lock: #34122d;
+  --shadow: rgba(0, 0, 0, .55);
+
+  /* Fond */
+  --page-top: #3d0f33;
+  --page-bottom: #16070f;
+  --glow-1: #f2c46d;   /* étoiles dorées */
+  --glow-2: #ff4fa3;   /* étoiles et halos roses */
+  --orb-opacity: .35;
+
+  --font-title: "Playfair Display", Georgia, serif;
+  --font-text: "Quicksand", system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+/* Titre : "spécial Ragots" en dégradé rose → or */
+h1 em {
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cases : liseré doré, comme des enveloppes scellées */
+.door {
+  box-shadow: 0 4px 14px var(--shadow), inset 0 0 0 1px rgba(242, 196, 109, .55);
+}
+
+.door.locked {
+  box-shadow: inset 0 0 0 1px rgba(255, 79, 163, .25);
+}
+
+.btn {
+  box-shadow: 0 0 18px rgba(255, 79, 163, .45);
+}
+
+.btn-close {
+  box-shadow: none;
+}

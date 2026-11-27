@@ -1,0 +1,505 @@
+/* =========================================================
+   Mise en page commune à tous les calendriers.
+   Les couleurs et polices viennent du thème (css/themes/<prénom>.css).
+   ========================================================= */
+
+/* =========================================================
+   Base
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+  background: var(--page-bottom);
+  color: var(--ink);
+  font-family: var(--font-text);
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 .95rem var(--font-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* =========================================================
+   En-tête & guirlande
+   ========================================================= */
+/* Guirlande : fil + ampoules créés par js/decor.js */
+.lights {
+  position: relative;
+  height: 30px;
+}
+
+.lights svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+}
+
+.lights path {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.5;
+  opacity: .7;
+}
+
+.bulb {
+  --bulb: var(--glow-1);
+  position: absolute;
+  width: 9px;
+  height: 13px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  transform-origin: 50% -3px; /* se balance depuis le fil */
+  animation:
+    bulb-glow 1.8s ease-in-out infinite alternate,
+    bulb-sway 3s ease-in-out infinite alternate;
+}
+
+.bulb.alt {
+  --bulb: var(--glow-2);
+}
+
+/* Petit culot de l'ampoule */
+.bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  width: 5px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--soft);
+}
+
+@keyframes bulb-glow {
+  from { opacity: .4; box-shadow: 0 0 2px var(--bulb); }
+  to   { opacity: 1;  box-shadow: 0 0 6px var(--bulb), 0 0 16px var(--bulb); }
+}
+
+@keyframes bulb-sway {
+  from { transform: rotate(-7deg); }
+  to   { transform: rotate(7deg); }
+}
+
+/* =========================================================
+   Fond : dégradé + halos qui flottent + étoiles qui scintillent
+   (éléments créés par js/decor.js, couleurs dans le thème)
+   ========================================================= */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 80% at 50% 0%, var(--page-top), var(--page-bottom) 75%);
+}
+
+/* Halos : grandes taches de lumière douce */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-1) 0%, transparent 70%);
+  opacity: var(--orb-opacity);
+  animation: float ease-in-out infinite alternate;
+}
+
+.orb.alt {
+  background: radial-gradient(circle, var(--glow-2) 0%, transparent 70%);
+}
+
+@keyframes float {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(var(--dx, 24px), -48px) scale(1.15); }
+}
+
+/* Étoiles : éclats ✦ qui apparaissent, brillent et disparaissent */
+.glint {
+  position: absolute;
+  line-height: 1;
+  color: var(--glow-1);
+  text-shadow: 0 0 6px currentColor, 0 0 14px currentColor;
+  opacity: 0;
+  animation: glint ease-in-out infinite;
+}
+
+.glint.alt {
+  color: var(--glow-2);
+}
+
+@keyframes glint {
+  0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+header {
+  padding: 28px 20px 8px;
+}
+
+.kicker {
+  color: var(--gold);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: .2em 0;
+  font-family: var(--font-title);
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+h1 em {
+  color: var(--accent);
+}
+
+.subtitle {
+  max-width: 30ch;
+  margin: 0 auto;
+  color: var(--soft);
+  line-height: 1.5;
+}
+
+footer {
+  padding: 22px 20px 36px;
+  color: var(--soft);
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+/* =========================================================
+   Grille des cases
+   ========================================================= */
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+.door {
+  position: relative;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--door), var(--door-2));
+  box-shadow: 0 4px 12px var(--shadow), inset 0 0 0 2px rgba(255, 255, 255, .18);
+  color: #fff6ee;
+  font: 600 1.5rem var(--font-title);
+  cursor: pointer;
+  transition: transform .15s;
+}
+
+.door:active {
+  transform: scale(.95);
+}
+
+.door small {
+  display: block;
+  margin-top: 2px;
+  font: 500 .85rem var(--font-text);
+}
+
+.door.locked {
+  background: var(--lock);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .1);
+  color: var(--soft);
+}
+
+.door.opened {
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--gold);
+  color: var(--accent);
+}
+
+.door.shake {
+  animation: shake .35s;
+}
+
+@keyframes shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* =========================================================
+   Fenêtre (carte qui s'ouvre)
+   ========================================================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(30, 8, 12, .6);
+}
+
+.overlay.is-open {
+  display: flex;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px 16px 20px;
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 12px 40px var(--shadow);
+  animation: pop .25s;
+}
+
+@keyframes pop {
+  from { transform: scale(.9); opacity: 0; }
+}
+
+.card h2 {
+  margin: .2em 0 .4em;
+  color: var(--accent);
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+}
+
+.card p {
+  margin: 0 0 16px;
+  line-height: 1.55;
+}
+
+.emoji {
+  font-size: 2.6rem;
+}
+
+.day {
+  margin-top: 6px;
+  color: var(--gold);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.btn-close {
+  display: block;
+  margin: 12px auto 0;
+  padding: 6px;
+  background: none;
+  color: var(--soft);
+}
+
+/* =========================================================
+   Mini-jeux
+   ========================================================= */
+.card .status {
+  margin: 10px 0 0;
+  color: var(--soft);
+  font-size: .85rem;
+}
+
+/* Memory */
+.memory {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.memory-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(145deg, var(--door), var(--door-2));
+  cursor: pointer;
+}
+
+.memory-back,
+.memory-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.memory-back {
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.memory-front {
+  display: none;
+  flex-direction: column;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.memory-card.up .memory-back  { display: none; }
+.memory-card.up .memory-front { display: flex; }
+
+.memory-card.found {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.memory-front img,
+.memory-placeholder {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+}
+
+.memory-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-2);
+  color: var(--accent);
+  font: 600 1.8rem var(--font-title);
+}
+
+.memory-name {
+  overflow: hidden;
+  padding: 3px 2px;
+  font: 600 .72rem var(--font-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card .memory-status {
+  min-height: 2.6em; /* évite que la grille saute quand le texte change */
+}
+
+.memory-replay {
+  margin-top: 4px;
+}
+
+/* Wordle */
+.wordle-grid {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.wordle-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.wordle-row b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.wordle-row .correct { background: #5b8c5a; }
+.wordle-row .present { background: #c49a2e; }
+.wordle-row .absent  { background: #7a5558; }
+
+.wordle-form input {
+  width: 130px;
+  margin-right: 6px;
+  padding: 10px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Quiz */
+.quiz-option {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+
+/* Attrape-les */
+.arena {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--bg-2);
+}
+
+.arena span {
+  position: absolute;
+  font-size: 2rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card .arena-end {
+  margin-top: 100px;
+  font-weight: 600;
+}
+
+/* Mini révolte (canvas) */
+.game-canvas {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 14px;
+  background: var(--bg-2);
+  touch-action: none;
+}
+
+/* =========================================================
+   Accessibilité : moins d'animations si demandé
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .glint,
+  .bulb,
+  .door.shake,
+  .card {
+    animation: none;
+  }
+
+  .glint {
+    opacity: .7;
+  }
+
+  .bulb {
+    box-shadow: 0 0 6px var(--bulb), 0 0 14px var(--bulb);
+  }
+}

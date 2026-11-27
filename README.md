@@ -1,0 +1,44 @@
+# Calendriers de l’Avent 2026
+
+Site statique (HTML/CSS/JS, sans build ni dépendance) avec un calendrier par personne.
+
+| Page           | Contenu              | Thème                    |
+| -------------- | -------------------- | ------------------------ |
+| `drama.html`   | `js/data/arianne.js` | `css/themes/arianne.css` |
+| `le-s.html`    | `js/data/sarah.js`   | `css/themes/sarah.css`   |
+
+```
+css/style.css          mise en page commune (pensée mobile d’abord)
+css/themes/            couleurs et polices de chaque calendrier
+js/data/               contenu des 24 cases de chaque calendrier  ← à modifier
+js/app.js              logique commune : grille, dates, fenêtre, sauvegarde
+js/decor.js            fond animé : halos lumineux + étoiles qui scintillent
+js/games/              un fichier par mini-jeu (+ utils.js : registre JEUX et helpers)
+  memory-couples.js    liste des couples du memory (6 tirés au hasard par partie)
+img/memory/            photos des personnages du memory (noms dans memory-couples.js)
+```
+
+## Ajouter un calendrier
+
+1. Copier `js/data/sarah.js` → `js/data/<prénom>.js` et changer **`cleStockage`** (sinon les cases ouvertes se mélangent).
+2. Copier `css/themes/sarah.css` → `css/themes/<prénom>.css` et adapter les couleurs.
+3. Copier `le-s.html` → `<nom>.html`, puis changer les deux chemins ci-dessus et les textes de l’en-tête.
+
+## Ajouter un mini-jeu
+
+Créer `js/games/mon-jeu.js` (`JEUX.monJeu = function (zone) { … }`), ajouter sa balise `<script>`
+dans la page HTML du calendrier, puis l’utiliser dans son fichier de contenu avec `jeu: "monJeu"`.
+
+## Tester en local
+
+Ouvrir `drama.html` (Ariane) ou `le-s.html` (Sarah) dans un navigateur.
+
+Pour voir toutes les cases avant décembre : ajouter `#preview` à l’URL
+(ex. `le-s.html#preview`), ou taper 3 fois vite sur le petit titre en haut (« Décembre 2026… »).
+
+## Mettre en ligne
+
+- **GitHub Pages** : pousser le dépôt, puis *Settings → Pages → Deploy from a branch* (`main`, dossier `/`).
+- **Vercel** : *Add New → Project*, importer le dépôt, preset « Other », aucune commande de build.
+
+Les adresses seront alors `…/drama.html` et `…/le-s.html`.
