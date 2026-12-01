@@ -1,12 +1,17 @@
 /* =========================================================
    CALENDRIER DU G
 
-   Chaque jour : une vidéo YouTube.
+   Chaque jour :
      type   : une clé de "icones" ci-dessous (choisit l'icône)
      titre  : titre de la carte
      texte  : la petite phrase d'accroche
-     lien   : URL de la vidéo  ← à remplacer (Rickroll en attendant)
      bouton : texte du bouton
+     lien   : URL de la vidéo, ouverte par le bouton  ← à remplacer (Rickroll en attendant)
+     image  : OU une photo (rangée dans img/le-g/), révélée dans la carte quand on clique le bouton
+
+   Un jour a soit une vidéo (lien), soit une photo (image), pas les deux.
+   Exemple d'un jour avec une photo :
+     5: { type: "cadeau", titre: "Paf", texte: "Surprise du 5 décembre", bouton: "Ouvrir", image: "jour5.jpg" },
    ========================================================= */
 
 const VIDEO_A_REMPLACER = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
@@ -15,6 +20,7 @@ const CALENDRIER = {
   annee: 2026,
   heureOuverture: 7, // les cases s'ouvrent le jour J à partir de cette heure
   cleStockage: "avent-le-g", // différente pour chaque calendrier
+  dossierImages: "img/le-g/", // où sont rangées les photos des jours
 
   libelleJour: "", // rien au-dessus du titre (le texte donne déjà la date)
 
@@ -40,7 +46,7 @@ const CALENDRIER = {
   ordre: [9, 16, 4, 22, 1, 13, 20, 7, 18, 11, 24, 3, 15, 6, 21, 10, 2, 17, 23, 8, 14, 5, 19, 12],
 
   jours: {
-    1:  { type: "sapin",   titre: "Boum",  texte: "Surprise du 1er décembre",   bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    1:  { type: "sapin",   titre: "Boum",  texte: "Surprise du 1er décembre",   bouton: "Ouvrir", image: "jour1.png" },
     2:  { type: "flocon",  titre: "Bam",   texte: "Surprise du 2 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     3:  { type: "video",   titre: "Wahou", texte: "Surprise du 3 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     4:  { type: "etoile",  titre: "Tadaa", texte: "Surprise du 4 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },

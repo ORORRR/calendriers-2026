@@ -128,9 +128,18 @@ function ouvrirCase(jour, bouton) {
     sauverCasesVues();
   }
 
-  const lienHtml = surprise.lien
-    ? `<a class="btn" href="${surprise.lien}" target="_blank" rel="noopener">${surprise.bouton || "Ouvrir"}</a>`
-    : "";
+  // Bouton du bas : soit il révèle la photo du jour, soit il ouvre le lien (vidéo…).
+  // Une photo et un lien ne vont pas ensemble : s'il y a une photo, elle passe en priorité.
+  const libelleBouton = surprise.bouton || "Ouvrir";
+  let actionHtml = "";
+  if (surprise.image) {
+    // La photo est chargée tout de suite mais reste cachée jusqu'au clic.
+    actionHtml = `
+      <img class="card-image" src="${CALENDRIER.dossierImages || ""}${surprise.image}" alt="" hidden>
+      <button type="button" class="btn" id="reveler">${libelleBouton}</button>`;
+  } else if (surprise.lien) {
+    actionHtml = `<a class="btn" href="${surprise.lien}" target="_blank" rel="noopener">${libelleBouton}</a>`;
+  }
 
   afficherCarte(`
     <div class="emoji">${iconeDuJour(jour)}</div>
@@ -138,7 +147,15 @@ function ouvrirCase(jour, bouton) {
     <h2>${surprise.titre}</h2>
     <p>${surprise.texte}</p>
     ${surprise.jeu ? '<div class="game"></div>' : ""}
-    ${lienHtml}`);
+    ${actionHtml}`);
+
+  if (surprise.image) {
+    const boutonReveler = contenu.querySelector("#reveler");
+    boutonReveler.addEventListener("click", () => {
+      contenu.querySelector(".card-image").hidden = false;
+      boutonReveler.remove();
+    });
+  }
 
   if (surprise.jeu) {
     arreterJeu = JEUX[surprise.jeu](contenu.querySelector(".game")) || null;

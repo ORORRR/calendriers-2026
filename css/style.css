@@ -309,6 +309,21 @@ main {
   text-transform: uppercase;
 }
 
+/* Photo du jour (champ "image" dans le contenu) */
+.card-image {
+  display: block;
+  width: 100%;
+  max-height: 55vh;
+  margin: 0 0 16px;
+  border-radius: 12px;
+  object-fit: contain;
+  animation: pop .3s;
+}
+
+.card-image[hidden] {
+  display: none;
+}
+
 .btn-close {
   display: block;
   margin: 12px auto 0;
@@ -490,7 +505,8 @@ main {
   /* On coupe ce qui bouge (déplacement, rotation, balancement)… */
   .orb,
   .door.shake,
-  .card {
+  .card,
+  .card-image {
     animation: none;
   }
 
