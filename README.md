@@ -2,10 +2,11 @@
 
 Site statique (HTML/CSS/JS, sans build ni dépendance) avec un calendrier par personne.
 
-| Page           | Contenu              | Thème                    |
-| -------------- | -------------------- | ------------------------ |
-| `drama.html`   | `js/data/arianne.js` | `css/themes/arianne.css` |
-| `le-s.html`    | `js/data/sarah.js`   | `css/themes/sarah.css`   |
+| Page             | Contenu              | Thème                    |
+| ---------------- | -------------------- | ------------------------ |
+| `d-r-a-m-a.html` | `js/data/arianne.js` | `css/themes/arianne.css` |
+| `l-e-s.html`     | `js/data/sarah.js`   | `css/themes/sarah.css`   |
+| `l-e-g.html`     | `js/data/le-g.js`    | `css/themes/le-g.css`    |
 
 ```
 css/style.css          mise en page commune (pensée mobile d’abord)
@@ -22,7 +23,7 @@ img/memory/            photos des personnages du memory (noms dans memory-couple
 
 1. Copier `js/data/sarah.js` → `js/data/<prénom>.js` et changer **`cleStockage`** (sinon les cases ouvertes se mélangent).
 2. Copier `css/themes/sarah.css` → `css/themes/<prénom>.css` et adapter les couleurs.
-3. Copier `le-s.html` → `<nom>.html`, puis changer les deux chemins ci-dessus et les textes de l’en-tête.
+3. Copier `l-e-s.html` → `<nom>.html`, puis changer les deux chemins ci-dessus et les textes de l’en-tête.
 
 ## Ajouter un mini-jeu
 
@@ -31,14 +32,14 @@ dans la page HTML du calendrier, puis l’utiliser dans son fichier de contenu a
 
 ## Tester en local
 
-Ouvrir `drama.html` (Ariane) ou `le-s.html` (Sarah) dans un navigateur.
+Ouvrir `d-r-a-m-a.html` (Ariane), `l-e-s.html` (Sarah) ou `l-e-g.html` (Le G) dans un navigateur.
 
 Pour voir toutes les cases avant décembre : ajouter `#preview` à l’URL
-(ex. `le-s.html#preview`), ou taper 3 fois vite sur le petit titre en haut (« Décembre 2026… »).
+(ex. `l-e-s.html#preview`).
 
 ## Mettre en ligne
 
 - **GitHub Pages** : pousser le dépôt, puis *Settings → Pages → Deploy from a branch* (`main`, dossier `/`).
 - **Vercel** : *Add New → Project*, importer le dépôt, preset « Other », aucune commande de build.
 
-Les adresses seront alors `…/drama.html` et `…/le-s.html`.
+Les adresses seront alors `…/d-r-a-m-a.html`, `…/l-e-s.html` et `…/l-e-g.html`.

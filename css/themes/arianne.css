@@ -11,7 +11,8 @@
   --gold: #b8863b;
   --door: #c4515c;
   --door-2: #a8323e;
-  --lock: #d9b7b3;
+  --lock: rgba(120, 40, 50, .08);       /* voile léger translucide */
+  --lock-edge: rgba(120, 40, 50, .16);
   --shadow: rgba(120, 40, 50, .18);
 
   /* Fond */
@@ -36,7 +37,8 @@
     --gold: #e5b86a;
     --door: #8f2f3b;
     --door-2: #6e222d;
-    --lock: #5a2c34;
+    --lock: rgba(0, 0, 0, .28);
+    --lock-edge: rgba(255, 255, 255, .08);
     --shadow: rgba(0, 0, 0, .45);
 
     --page-top: #6a1f2e;
@@ -47,4 +49,15 @@
 
     color-scheme: dark;
   }
+}
+
+/* Cases verrouillées et cases ouvertes : même voile léger, pour que ça fasse chercher.
+   Seul le contour change : discret quand c'est verrouillé, doré quand c'est ouvert. */
+.door.locked,
+.door.opened {
+  background: var(--lock);
+}
+
+.door.locked {
+  box-shadow: inset 0 0 0 1px var(--lock-edge);
 }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16070f">
+  <title>Calendrier de l’Avent de Sarah, spécial Ragots</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes/sarah.css">
+
+  <script src="js/data/sarah.js" defer></script>
+  <script src="js/decor.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="lights" aria-hidden="true"></div>
+
+  <header>
+    <div class="kicker">Décembre 2026 · Top secret</div>
+    <h1>Calendrier de l’Avent de Sarah <em>spécial Ragots</em></h1>
+    <p class="subtitle">24 jours, 24 ragots.</p>
+  </header>
+
+  <main>
+    <div class="grid" id="grille"></div>
+  </main>
+
+  <footer>Strictement confidentiel. Bisous, Aurore 🐒</footer>
+
+  <div class="overlay" id="voile">
+    <div class="card" role="dialog" aria-modal="true">
+      <div id="carte-contenu"></div>
+      <button type="button" class="btn btn-close" id="fermer">Fermer</button>
+    </div>
+  </div>
+</body>
+</html>

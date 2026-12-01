@@ -487,19 +487,24 @@ main {
    Accessibilité : moins d'animations si demandé
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
+  /* On coupe ce qui bouge (déplacement, rotation, balancement)… */
   .orb,
-  .glint,
-  .bulb,
   .door.shake,
   .card {
     animation: none;
   }
 
-  .glint {
-    opacity: .7;
+  /* …mais on garde la lumière qui varie : sans mouvement, c'est confortable. */
+  .bulb {
+    animation: bulb-glow 1.8s ease-in-out infinite alternate;
   }
 
-  .bulb {
-    box-shadow: 0 0 6px var(--bulb), 0 0 14px var(--bulb);
+  .glint {
+    animation-name: glint-fade;
+  }
+
+  @keyframes glint-fade {
+    0%, 100% { opacity: 0; }
+    50%      { opacity: 1; }
   }
 }

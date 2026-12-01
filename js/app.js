@@ -7,7 +7,7 @@
    - mémorise les cases déjà ouvertes (localStorage)
    ========================================================= */
 
-const { annee, cleStockage, libelleJour, verrou, icones, ordre, jours } = CALENDRIER;
+const { annee, heureOuverture, cleStockage, libelleJour, verrou, icones, ordre, jours } = CALENDRIER;
 
 const grille = document.getElementById("grille");
 const voile = document.getElementById("voile");
@@ -15,14 +15,25 @@ const contenu = document.getElementById("carte-contenu");
 const boutonFermer = document.getElementById("fermer");
 
 /* Mode aperçu : toutes les cases ouvertes.
-   Activé avec #preview dans l'URL, ou en tapant 3 fois sur le petit titre en haut. */
+   Activé uniquement avec #preview à la fin de l'URL. */
 let modeApercu = location.hash === "#preview";
 let arreterJeu = null;
 const casesVues = chargerCasesVues();
 
-/* Remplace {jour} dans un texte du fichier de contenu. */
+/* Remplace {jour} et {heure} dans un texte du fichier de contenu. */
 function avecJour(modele, jour) {
-  return modele.replaceAll("{jour}", jour);
+  return modele.replaceAll("{jour}", jour).replaceAll("{heure}", `${heureOuverture}h`);
+}
+
+/* Icône d'un jour, selon ce que le fichier de contenu définit :
+   - "icone" sur le jour            → cette icône
+   - "icones" est une liste         → à tour de rôle selon le jour
+   - "icones" est un objet par type → icône du type du jour */
+function iconeDuJour(jour) {
+  const surprise = jours[jour];
+  if (surprise.icone) return surprise.icone;
+  if (Array.isArray(icones)) return icones[(jour - 1) % icones.length];
+  return icones[surprise.type];
 }
 
 /* ---------- Sauvegarde ---------- */
@@ -45,12 +56,22 @@ function sauverCasesVues() {
 
 /* ---------- Dates ---------- */
 
+/* Une case s'ouvre le jour J de décembre, à partir de l'heure d'ouverture (heure du téléphone). */
 function estDisponible(jour) {
   if (modeApercu) return true;
+  const ouverture = new Date(annee, 11, jour, heureOuverture);
+  return new Date() >= ouverture;
+}
+
+/* Vrai si on est bien le jour J, mais avant l'heure d'ouverture. */
+function estTropTotCeJour(jour) {
   const maintenant = new Date();
-  const anneeActuelle = maintenant.getFullYear();
-  const estDecembre = maintenant.getMonth() === 11;
-  return anneeActuelle > annee || (anneeActuelle === annee && estDecembre && maintenant.getDate() >= jour);
+  return (
+    maintenant.getFullYear() === annee &&
+    maintenant.getMonth() === 11 &&
+    maintenant.getDate() === jour &&
+    maintenant.getHours() < heureOuverture
+  );
 }
 
 /* ---------- Grille ---------- */
@@ -61,7 +82,9 @@ function dessinerGrille() {
 
 function creerCase(jour) {
   const disponible = estDisponible(jour);
-  const vue = Boolean(casesVues[jour]);
+  // Une case pas encore disponible s'affiche toujours verrouillée,
+  // même si elle a été ouverte en mode aperçu.
+  const vue = disponible && Boolean(casesVues[jour]);
 
   const bouton = document.createElement("button");
   bouton.type = "button";
@@ -71,7 +94,7 @@ function creerCase(jour) {
   bouton.setAttribute("aria-label", `Case ${jour}`);
 
   let symbole = "";
-  if (vue) symbole = icones[jours[jour].type];
+  if (vue) symbole = iconeDuJour(jour);
   else if (!disponible) symbole = verrou.symbole;
   bouton.innerHTML = symbole ? `${jour}<small>${symbole}</small>` : `${jour}`;
 
@@ -90,24 +113,28 @@ function secouer(element) {
 function ouvrirCase(jour, bouton) {
   if (!estDisponible(jour)) {
     secouer(bouton);
+    const message = estTropTotCeJour(jour) ? verrou.texteMatin : verrou.texte;
     afficherCarte(`
       <div class="emoji">${verrou.symbole}</div>
       <h2>${verrou.titre}</h2>
-      <p>${avecJour(verrou.texte, jour)}</p>`);
+      <p>${avecJour(message, jour)}</p>`);
     return;
   }
 
   const surprise = jours[jour];
-  casesVues[jour] = true;
-  sauverCasesVues();
+  // En mode aperçu, on regarde sans marquer la case comme ouverte.
+  if (!modeApercu) {
+    casesVues[jour] = true;
+    sauverCasesVues();
+  }
 
   const lienHtml = surprise.lien
     ? `<a class="btn" href="${surprise.lien}" target="_blank" rel="noopener">${surprise.bouton || "Ouvrir"}</a>`
     : "";
 
   afficherCarte(`
-    <div class="emoji">${icones[surprise.type]}</div>
-    <div class="day">${avecJour(libelleJour, jour)}</div>
+    <div class="emoji">${iconeDuJour(jour)}</div>
+    ${libelleJour ? `<div class="day">${avecJour(libelleJour, jour)}</div>` : ""}
     <h2>${surprise.titre}</h2>
     <p>${surprise.texte}</p>
     ${surprise.jeu ? '<div class="game"></div>' : ""}
@@ -145,18 +172,11 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") fermerCarte();
 });
 
-// Easter egg : 3 taps rapides sur le petit titre en haut basculent le mode aperçu.
-let taps = 0;
-let tapsTimer;
-document.getElementById("kicker").addEventListener("click", () => {
-  taps++;
-  clearTimeout(tapsTimer);
-  tapsTimer = setTimeout(() => (taps = 0), 800);
-  if (taps >= 3) {
-    taps = 0;
-    modeApercu = !modeApercu;
-    dessinerGrille();
-  }
+// Débloque la case du jour à l'heure d'ouverture sans avoir à recharger :
+// toutes les minutes, et quand on revient sur la page (téléphone en veille, autre appli…).
+setInterval(dessinerGrille, 60 * 1000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") dessinerGrille();
 });
 
 dessinerGrille();

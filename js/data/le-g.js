@@ -1,0 +1,68 @@
+/* =========================================================
+   CALENDRIER DU G
+
+   Chaque jour : une vidéo YouTube.
+     type   : une clé de "icones" ci-dessous (choisit l'icône)
+     titre  : titre de la carte
+     texte  : la petite phrase d'accroche
+     lien   : URL de la vidéo  ← à remplacer (Rickroll en attendant)
+     bouton : texte du bouton
+   ========================================================= */
+
+const VIDEO_A_REMPLACER = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+
+const CALENDRIER = {
+  annee: 2026,
+  heureOuverture: 7, // les cases s'ouvrent le jour J à partir de cette heure
+  cleStockage: "avent-le-g", // différente pour chaque calendrier
+
+  libelleJour: "", // rien au-dessus du titre (le texte donne déjà la date)
+
+  verrou: {
+    symbole: "❄️",
+    titre: "Encore gelée",
+    texte: "Cette case dégèle le {jour} décembre. Encore un peu de patience…",
+    texteMatin: "Encore gelée ce matin… Elle dégèle aujourd’hui à partir de {heure}.", // le jour J, avant l'heure d'ouverture
+  },
+
+  icones: {
+    sapin: "🎄",
+    flocon: "❄️",
+    video: "🎬",
+    etoile: "⭐",
+    cadeau: "🎁",
+    lune: "🌙",
+    musique: "🎵",
+    fusee: "🚀",
+  },
+
+  /* Ordre d'affichage des cases dans la grille (mélangé exprès). */
+  ordre: [9, 16, 4, 22, 1, 13, 20, 7, 18, 11, 24, 3, 15, 6, 21, 10, 2, 17, 23, 8, 14, 5, 19, 12],
+
+  jours: {
+    1:  { type: "sapin",   titre: "Boum",  texte: "Surprise du 1er décembre",   bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    2:  { type: "flocon",  titre: "Bam",   texte: "Surprise du 2 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    3:  { type: "video",   titre: "Wahou", texte: "Surprise du 3 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    4:  { type: "etoile",  titre: "Tadaa", texte: "Surprise du 4 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    5:  { type: "cadeau",  titre: "Paf",   texte: "Surprise du 5 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    6:  { type: "lune",    titre: "Pouf",  texte: "Surprise du 6 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    7:  { type: "musique", titre: "Bim",   texte: "Surprise du 7 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    8:  { type: "fusee",   titre: "Zoum",  texte: "Surprise du 8 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    9:  { type: "flocon",  titre: "Boum",  texte: "Surprise du 9 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    10: { type: "video",   titre: "Bam",   texte: "Surprise du 10 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    11: { type: "etoile",  titre: "Wahou", texte: "Surprise du 11 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    12: { type: "cadeau",  titre: "Tadaa", texte: "Surprise du 12 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    13: { type: "lune",    titre: "Paf",   texte: "Surprise du 13 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    14: { type: "sapin",   titre: "Pouf",  texte: "Surprise du 14 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    15: { type: "musique", titre: "Bim",   texte: "Surprise du 15 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    16: { type: "fusee",   titre: "Zoum",  texte: "Surprise du 16 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    17: { type: "flocon",  titre: "Boum",  texte: "Surprise du 17 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    18: { type: "video",   titre: "Bam",   texte: "Surprise du 18 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    19: { type: "etoile",  titre: "Wahou", texte: "Surprise du 19 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    20: { type: "cadeau",  titre: "Tadaa", texte: "Surprise du 20 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    21: { type: "lune",    titre: "Paf",   texte: "Surprise du 21 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    22: { type: "musique", titre: "Pouf",  texte: "Surprise du 22 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    23: { type: "fusee",   titre: "Bim",   texte: "Surprise du 23 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    24: { type: "sapin",   titre: "Zoum",  texte: "Surprise du 24 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+  },
+};
