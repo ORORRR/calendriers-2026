@@ -43,7 +43,7 @@ const CALENDRIER = {
   /* Pour personnaliser un jour, remplace  ...RAGOT  par par exemple
      type: "ragot", titre: "…", texte: "…", bouton: "…"  */
   jours: {
-    1:  { ...RAGOT, lien: VIDEO_A_REMPLACER },
+    1:  { ...RAGOT, lien: "https://www.youtube.com/shorts/21Fx1TE3av4" },
     2:  { ...RAGOT, lien: VIDEO_A_REMPLACER },
     3:  { ...RAGOT, lien: VIDEO_A_REMPLACER },
     4:  { ...RAGOT, lien: VIDEO_A_REMPLACER },
