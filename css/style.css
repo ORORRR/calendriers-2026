@@ -309,19 +309,30 @@ main {
   text-transform: uppercase;
 }
 
-/* Photo du jour (champ "image" dans le contenu) */
+/* Photo du jour (champs "image" et "legende" dans le contenu) */
+.card-photo {
+  margin: 0 0 16px;
+  animation: pop .3s;
+}
+
+.card-photo[hidden] {
+  display: none;
+}
+
 .card-image {
   display: block;
   width: 100%;
   max-height: 55vh;
-  margin: 0 0 16px;
   border-radius: 12px;
   object-fit: contain;
-  animation: pop .3s;
 }
 
-.card-image[hidden] {
-  display: none;
+.card-photo figcaption {
+  margin-top: 8px;
+  color: var(--soft);
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  font-style: italic;
 }
 
 .btn-close {
@@ -506,7 +517,7 @@ main {
   .orb,
   .door.shake,
   .card,
-  .card-image {
+  .card-photo {
     animation: none;
   }
 

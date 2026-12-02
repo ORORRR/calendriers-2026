@@ -22,7 +22,7 @@ const casesVues = chargerCasesVues();
 
 /* Remplace {jour} et {heure} dans un texte du fichier de contenu. */
 function avecJour(modele, jour) {
-  return modele.replaceAll("{jour}", jour).replaceAll("{heure}", `${heureOuverture}h`);
+  return modele.replaceAll("{jour}", jour).replaceAll("{heure}", `${heureDuJour(jour)}h`);
 }
 
 /* Icône d'un jour, selon ce que le fichier de contenu définit :
@@ -56,10 +56,15 @@ function sauverCasesVues() {
 
 /* ---------- Dates ---------- */
 
+/* Heure d'ouverture d'un jour : celle du jour s'il en a une ("heure: 14"), sinon celle du calendrier. */
+function heureDuJour(jour) {
+  return jours[jour].heure ?? heureOuverture;
+}
+
 /* Une case s'ouvre le jour J de décembre, à partir de l'heure d'ouverture (heure du téléphone). */
 function estDisponible(jour) {
   if (modeApercu) return true;
-  const ouverture = new Date(annee, 11, jour, heureOuverture);
+  const ouverture = new Date(annee, 11, jour, heureDuJour(jour));
   return new Date() >= ouverture;
 }
 
@@ -70,7 +75,7 @@ function estTropTotCeJour(jour) {
     maintenant.getFullYear() === annee &&
     maintenant.getMonth() === 11 &&
     maintenant.getDate() === jour &&
-    maintenant.getHours() < heureOuverture
+    maintenant.getHours() < heureDuJour(jour)
   );
 }
 
@@ -135,7 +140,10 @@ function ouvrirCase(jour, bouton) {
   if (surprise.image) {
     // La photo est chargée tout de suite mais reste cachée jusqu'au clic.
     actionHtml = `
-      <img class="card-image" src="${CALENDRIER.dossierImages || ""}${surprise.image}" alt="" hidden>
+      <figure class="card-photo" hidden>
+        <img class="card-image" src="${CALENDRIER.dossierImages || ""}${surprise.image}" alt="${surprise.legende || ""}">
+        ${surprise.legende ? `<figcaption>${surprise.legende}</figcaption>` : ""}
+      </figure>
       <button type="button" class="btn" id="reveler">${libelleBouton}</button>`;
   } else if (surprise.lien) {
     actionHtml = `<a class="btn" href="${surprise.lien}" target="_blank" rel="noopener">${libelleBouton}</a>`;
@@ -145,14 +153,14 @@ function ouvrirCase(jour, bouton) {
     <div class="emoji">${iconeDuJour(jour)}</div>
     ${libelleJour ? `<div class="day">${avecJour(libelleJour, jour)}</div>` : ""}
     <h2>${surprise.titre}</h2>
-    <p>${surprise.texte}</p>
+    ${surprise.texte ? `<p>${surprise.texte}</p>` : ""}
     ${surprise.jeu ? '<div class="game"></div>' : ""}
     ${actionHtml}`);
 
   if (surprise.image) {
     const boutonReveler = contenu.querySelector("#reveler");
     boutonReveler.addEventListener("click", () => {
-      contenu.querySelector(".card-image").hidden = false;
+      contenu.querySelector(".card-photo").hidden = false;
       boutonReveler.remove();
     });
   }

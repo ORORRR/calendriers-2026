@@ -8,10 +8,11 @@
      bouton : texte du bouton
      lien   : URL de la vidéo, ouverte par le bouton  ← à remplacer (Rickroll en attendant)
      image  : OU une photo (rangée dans img/le-g/), révélée dans la carte quand on clique le bouton
+     legende: (optionnel, avec une photo) petit texte affiché sous la photo
 
    Un jour a soit une vidéo (lien), soit une photo (image), pas les deux.
    Exemple d'un jour avec une photo :
-     5: { type: "cadeau", titre: "Paf", texte: "Surprise du 5 décembre", bouton: "Ouvrir", image: "jour5.jpg" },
+     5: { type: "cadeau", titre: "Paf", texte: "Surprise du 5 décembre", bouton: "Ouvrir", image: "jour5.jpg", legende: "Petit texte sous la photo" },
    ========================================================= */
 
 const VIDEO_A_REMPLACER = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
@@ -47,7 +48,7 @@ const CALENDRIER = {
 
   jours: {
     1:  { type: "sapin",   titre: "Boum",  texte: "Surprise du 1er décembre",   bouton: "Ouvrir", image: "jour1.png" },
-    2:  { type: "flocon",  titre: "Bam",   texte: "Surprise du 2 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    2:  { type: "flocon",  titre: "Bam",   texte: "Surprise du 2 décembre",     bouton: "Ouvrir",  image: "jour2.png", legende: "Le G et Brad Pitt" },
     3:  { type: "video",   titre: "Wahou", texte: "Surprise du 3 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     4:  { type: "etoile",  titre: "Tadaa", texte: "Surprise du 4 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     5:  { type: "cadeau",  titre: "Paf",   texte: "Surprise du 5 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
