@@ -44,7 +44,7 @@ const CALENDRIER = {
      type: "ragot", titre: "…", texte: "…", bouton: "…"  */
   jours: {
     1:  { ...RAGOT, lien: "https://www.youtube.com/shorts/21Fx1TE3av4" },
-    2:  { ...RAGOT, lien: VIDEO_A_REMPLACER, heure: 20 }, // s'ouvre à 14h au lieu de 7h
+    2:  { ...RAGOT, lien: VIDEO_A_REMPLACER, heure: 23 }, // s'ouvre à 14h au lieu de 7h
     3:  { ...RAGOT, lien: VIDEO_A_REMPLACER },
     4:  { ...RAGOT, lien: VIDEO_A_REMPLACER },
     5:  { ...RAGOT, lien: VIDEO_A_REMPLACER },
