@@ -45,7 +45,7 @@ const CALENDRIER = {
   jours: {
     1:  { ...RAGOT, lien: "https://www.youtube.com/shorts/21Fx1TE3av4" },
     2:  { ...RAGOT, lien: "https://youtube.com/shorts/k77gZMtkubs" , heure: 22 }, // s'ouvre à 22h au lieu de 7h
-    3:  { ...RAGOT, lien: VIDEO_A_REMPLACER, texte : "Soucis technique le ragot n'est pas encore disponible, revient plus tard", bouton: "Pour patienter...", heure: 20 },
+    3:  { ...RAGOT, lien: "https://youtu.be/PBhdxx_AXhQ"  },
     4:  { ...RAGOT, lien: VIDEO_A_REMPLACER, texte : "Soucis technique le ragot n'est pas encore disponible, revient plus tard", bouton: "Pour patienter..."  },
     5:  { ...RAGOT, lien: VIDEO_A_REMPLACER , texte : "Soucis technique le ragot n'est pas encore disponible, revient plus tard", bouton: "Pour patienter..." },
     6:  { ...RAGOT, lien: VIDEO_A_REMPLACER , texte : "Soucis technique le ragot n'est pas encore disponible, revient plus tard", bouton: "Pour patienter..." },
