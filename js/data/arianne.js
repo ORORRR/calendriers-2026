@@ -16,7 +16,7 @@
 
 const CALENDRIER = {
   annee: 2026,
-  heureOuverture: 7, // les cases s'ouvrent le jour J à partir de cette heure
+  heureOuverture: 5, // les cases s'ouvrent le jour J à partir de cette heure
   cleStockage: "avent-ari", // différente pour chaque calendrier
 
   libelleJour: "{jour} décembre",
@@ -38,7 +38,7 @@ const CALENDRIER = {
     2:  { titre: "Jour 2", texte: "", bouton: "Ouvrir", lien: "https://www.instagram.com/reel/DQ7SkduiE_Z/" },
     3:  { titre: "Jour 3", texte : "", bouton: "Ouvrir",lien:"https://www.instagram.com/reel/DcWwkkqy04v/", heure:3},
     // 4:  { titre: "Jour 4", texte: "", bouton: "Ouvrir", jeu: "wordle" },
-    4:  { titre: "Jour 4", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
+    4:  { titre: "Jour 4", texte: "Pour te motiver pour ta journée chargée 🫶", bouton: "Ouvrir" , lien:"https://www.instagram.com/reel/DdQLYVIIh5J/"},
     5:  { titre: "Jour 5", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
     6:  { titre: "Jour 6", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
     7:  { titre: "Jour 7", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir"},
