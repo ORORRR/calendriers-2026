@@ -36,7 +36,7 @@ const CALENDRIER = {
   jours: {
     1:  { titre: "Jour 1", texte: "", bouton: "Ouvrir", lien: "https://youtu.be/UoUEQYjYgf4" },
     2:  { titre: "Jour 2", texte: "", bouton: "Ouvrir", lien: "https://www.instagram.com/reel/DQ7SkduiE_Z/" },
-    3:  { titre: "Jour 3", texte : "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir", heure:3},
+    3:  { titre: "Jour 3", texte : "", bouton: "Ouvrir",lien:"https://www.instagram.com/reel/DcWwkkqy04v/", heure:3},
     // 4:  { titre: "Jour 4", texte: "", bouton: "Ouvrir", jeu: "wordle" },
     4:  { titre: "Jour 4", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
     5:  { titre: "Jour 5", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
