@@ -47,10 +47,10 @@ const CALENDRIER = {
   ordre: [9, 16, 4, 22, 1, 13, 20, 7, 18, 11, 24, 3, 15, 6, 21, 10, 2, 17, 23, 8, 14, 5, 19, 12],
 
   jours: {
-    1:  { type: "sapin",   titre: "Boum",  texte: "Surprise du 1er décembre",   bouton: "Ouvrir", image: "jour1.png" },
+    1:  { type: "sapin",   titre: "Boum",  texte: "Surprise du 1er décembre",   bouton: "Ouvrir", image: "jour1.png" , legende: "Fan picture avec Federer"},
     2:  { type: "flocon",  titre: "Bam",   texte: "Surprise du 2 décembre",     bouton: "Ouvrir",  image: "jour2.png", legende: "Le G et Brad Pitt" },
-    3:  { type: "video",   titre: "Wahou", texte: "Surprise du 3 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
-    4:  { type: "etoile",  titre: "Tadaa", texte: "Surprise du 4 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    3:  { type: "video",   titre: "Wahou", texte: "Surprise du 3 décembre",     bouton: "Ouvrir", image: "jour3.png" , legende: "Un JT surprennant" },
+    4:  { type: "etoile",  titre: "Tadaa", texte: "Surprise du 4 décembre",     bouton: "Ouvrir", image: "jour4.jpeg" , legende: "Une partie de carte endiablée" },
     5:  { type: "cadeau",  titre: "Paf",   texte: "Surprise du 5 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     6:  { type: "lune",    titre: "Pouf",  texte: "Surprise du 6 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     7:  { type: "musique", titre: "Bim",   texte: "Surprise du 7 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
@@ -60,7 +60,7 @@ const CALENDRIER = {
     11: { type: "etoile",  titre: "Wahou", texte: "Surprise du 11 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     12: { type: "cadeau",  titre: "Tadaa", texte: "Surprise du 12 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     13: { type: "lune",    titre: "Paf",   texte: "Surprise du 13 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
-    14: { type: "sapin",   titre: "Pouf",  texte: "Surprise du 14 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    14: { type: "sapin",   titre: "Pouf",  texte: "Surprise du 14 décembre",    bouton: "Ouvrir", image: "jour14.png" , legende: "Bras de fer avec Federer" },
     15: { type: "musique", titre: "Bim",   texte: "Surprise du 15 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     16: { type: "fusee",   titre: "Zoum",  texte: "Surprise du 16 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     17: { type: "flocon",  titre: "Boum",  texte: "Surprise du 17 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
