@@ -3,9 +3,12 @@
 
    Chaque jour :
      titre  : titre de la carte
-     texte  : message affiché
+     texte  : message affiché ("\n" = retour à la ligne, "\n\n" = ligne vide)
      lien   : (optionnel) URL ouverte par le bouton
      bouton : (optionnel) texte du bouton, "Ouvrir" par défaut
+     playlist : (optionnel) { texte: "...", deezer: "url", spotify: "url" }
+              → le bouton affiche un bouton Deezer et/ou Spotify (un seul des deux suffit),
+                avec le texte (optionnel) juste en dessous
      jeu    : (optionnel) memory | wordle | quiz | attrape | revolte
               → le jeu s'affiche sous le texte (voir js/games/)
      icone  : (optionnel) pour forcer l'icône d'un jour, ex. icone: "🦌"
@@ -39,7 +42,11 @@ const CALENDRIER = {
     3:  { titre: "Jour 3", texte : "", bouton: "Ouvrir",lien:"https://www.instagram.com/reel/DcWwkkqy04v/", heure:3},
     // 4:  { titre: "Jour 4", texte: "", bouton: "Ouvrir", jeu: "wordle" },
     4:  { titre: "Jour 4", texte: "Pour te motiver pour ta journée chargée 🫶", bouton: "Ouvrir" , lien:"https://www.instagram.com/reel/DdQLYVIIh5J/"},
-    5:  { titre: "Jour 5", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
+    5:  { titre: "Jour 5", texte: "Pour occuper tes trajets en train", bouton: "Ouvrir", playlist: {
+          texte: "Une playlist que j'ai faite cet été pour cataloguer des musiques lesbiennes fun(pas déprimantes) : y a quelques sons par artiste, en guise d'exemples.\n\nje suis curieuse de savoir ce que tu connais déjà ou pas hihi",
+          deezer: "https://link.deezer.com/s/35988KvX8D2wkL7YMATiX",
+          spotify: "https://open.spotify.com/playlist/2N9OjS9ouMagRpFxTV5Dje?si=Ehmdh25MTAmzpNO-a9ER3w",
+        } },
     6:  { titre: "Jour 6", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
     7:  { titre: "Jour 7", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir"},
     8:  { titre: "Jour 8", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir"},

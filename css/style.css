@@ -294,6 +294,7 @@ main {
 .card p {
   margin: 0 0 16px;
   line-height: 1.55;
+  white-space: pre-line; /* "\n" dans un texte = retour à la ligne */
 }
 
 .emoji {
@@ -333,6 +334,50 @@ main {
   font-family: var(--font-title);
   font-size: 1.1rem;
   font-style: italic;
+}
+
+/* Playlist du jour (champ "playlist" dans le contenu) : un bouton par service */
+.card-playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 260px;
+  margin: 0 auto;
+  animation: pop .3s;
+}
+
+.card-playlist[hidden] {
+  display: none;
+}
+
+.card-playlist .playlist-texte {
+  margin: 4px 0 0;
+}
+
+.btn-musique {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  font-size: 1rem;
+}
+
+.btn-musique svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.btn-deezer {
+  background: #a238ff;
+  color: #fff;
+}
+
+.btn-spotify {
+  background: #1ed760;
+  color: #000;
 }
 
 .btn-close {

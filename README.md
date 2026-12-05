@@ -30,6 +30,22 @@ img/memory/            photos des personnages du memory (noms dans memory-couple
 Créer `js/games/mon-jeu.js` (`JEUX.monJeu = function (zone) { … }`), ajouter sa balise `<script>`
 dans la page HTML du calendrier, puis l’utiliser dans son fichier de contenu avec `jeu: "monJeu"`.
 
+## Partager une playlist (Deezer / Spotify)
+
+Dans n’importe quel fichier de contenu, ajouter `playlist` à un jour :
+
+```js
+5: { titre: "Jour 5", texte: "", bouton: "Ouvrir", playlist: {
+      texte: "Écoute-la sur ton appli préférée :",   // optionnel
+      deezer: "https://link.deezer.com/…",
+      spotify: "https://open.spotify.com/playlist/…",
+    } },
+```
+
+Le bouton « Ouvrir » fait alors apparaître un bouton Deezer et un bouton Spotify, chacun avec son logo.
+Un seul des deux liens suffit : seul le bouton correspondant s’affiche.
+Le `texte` de la playlist (optionnel) apparaît en dessous des boutons, après le clic.
+
 ## Tester en local
 
 Ouvrir `d-r-a-m-a.html` (Ariane), `l-e-s.html` (Sarah) ou `l-e-g.html` (Le G) dans un navigateur.
