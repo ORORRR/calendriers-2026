@@ -37,7 +37,7 @@ const CALENDRIER = {
   ordre: [7, 19, 3, 22, 11, 1, 16, 8, 24, 5, 13, 20, 2, 14, 9, 23, 6, 18, 12, 4, 21, 15, 10, 17],
 
   jours: {
-    1:  { titre: "Jour 1", texte: "", bouton: "Ouvrir", lien: "https://youtu.be/UoUEQYjYgf4" },
+    1:  { titre: "Jour 1", texte: "Une de mes vidéos préférées d'internet", bouton: "Ouvrir", lien: "https://youtu.be/UoUEQYjYgf4" },
     2:  { titre: "Jour 2", texte: "", bouton: "Ouvrir", lien: "https://www.instagram.com/reel/DQ7SkduiE_Z/" },
     3:  { titre: "Jour 3", texte : "", bouton: "Ouvrir",lien:"https://www.instagram.com/reel/DcWwkkqy04v/", heure:3},
     // 4:  { titre: "Jour 4", texte: "", bouton: "Ouvrir", jeu: "wordle" },
@@ -48,7 +48,7 @@ const CALENDRIER = {
           spotify: "https://open.spotify.com/playlist/2N9OjS9ouMagRpFxTV5Dje?si=Ehmdh25MTAmzpNO-a9ER3w",
         } },
     6:  { titre: "Jour 6", texte: "", lien: "https://www.instagram.com/p/DCkEnr3SOBk/?jplx=cmZzNDgxNGpxeDB4", bouton: "Ouvrir" },
-    7:  { titre: "Jour 7", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir"},
+    7:  { titre: "Jour 7", texte: "", lien: "https://www.instagram.com/reel/DZ3fkjwBNnC/" , bouton: "Ouvrir"},
     8:  { titre: "Jour 8", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir"},
     9:  { titre: "Jour 9", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
     10: { titre: "Jour 10", texte: "Soucis technique le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir", jeu: "memory" },
