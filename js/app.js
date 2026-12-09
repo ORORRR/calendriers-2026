@@ -20,6 +20,11 @@ let modeApercu = location.hash === "#preview";
 let arreterJeu = null;
 const casesVues = chargerCasesVues();
 
+/* Suivi des ouvertures : adresse de l'application web Google Apps Script
+   (voir README, « Être prévenue quand une case est ouverte »).
+   Laisser vide pour ne rien envoyer. Rien n'est envoyé en mode aperçu. */
+const URL_SUIVI = "https://script.google.com/macros/s/AKfycbzgNxp-36cwYzF87rBspKVaJsSlp8J0UqrHM5A2HcmGuQtcc48-jas0Nev1x2KEmVNY/exec";
+
 /* Remplace {jour} et {heure} dans un texte du fichier de contenu. */
 function avecJour(modele, jour) {
   return modele.replaceAll("{jour}", jour).replaceAll("{heure}", `${heureDuJour(jour)}h`);
@@ -51,6 +56,25 @@ function sauverCasesVues() {
     localStorage.setItem(cleStockage, JSON.stringify(casesVues));
   } catch {
     // Stockage indisponible (navigation privée…) : on continue sans.
+  }
+}
+
+/* ---------- Suivi des ouvertures ---------- */
+
+/* Envoie chaque ouverture de case au Google Sheet (une ligne par ouverture + un mail).
+   En "no-cors" : on n'attend pas de réponse, et une erreur ne gêne jamais le calendrier. */
+function signalerOuverture(jour, premiereFois) {
+  if (!URL_SUIVI || modeApercu) return;
+  try {
+    fetch(URL_SUIVI, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ calendrier: cleStockage, jour, premiereFois, appareil: navigator.userAgent }),
+    }).catch(() => {});
+  } catch {
+    // Navigateur trop ancien : tant pis pour le suivi.
   }
 }
 
@@ -127,23 +151,31 @@ function ouvrirCase(jour, bouton) {
   }
 
   const surprise = jours[jour];
-  // En mode aperçu, on regarde sans marquer la case comme ouverte.
+  // En mode aperçu, on regarde sans marquer la case comme ouverte ni la signaler.
   if (!modeApercu) {
+    signalerOuverture(jour, !casesVues[jour]);
     casesVues[jour] = true;
     sauverCasesVues();
   }
 
-  // Bouton du bas : il révèle la photo du jour, ou les boutons de la playlist,
-  // ou il ouvre le lien (vidéo…). Priorité : photo, puis playlist, puis lien.
+  // Bouton du bas : il révèle la (ou les) photo(s) du jour, ou les boutons de la playlist,
+  // ou il ouvre le lien (vidéo…). Priorité : photo(s), puis playlist, puis lien.
   const libelleBouton = surprise.bouton || "Ouvrir";
   const boutonReveler = `<button type="button" class="btn" id="reveler">${libelleBouton}</button>`;
   let actionHtml = "";
-  if (surprise.image) {
-    // La photo est chargée tout de suite mais reste cachée jusqu'au clic.
+  if (surprise.image || surprise.images) {
+    // Les photos sont chargées tout de suite mais restent cachées jusqu'au clic.
+    // Plusieurs photos ("images") → carrousel, avec une légende commune.
+    const photos = surprise.images || [surprise.image];
+    const legende = surprise.legende || "";
+    const balisesImg = photos.map((photo, i) => {
+      const numero = photos.length > 1 ? ` (${i + 1}/${photos.length})` : "";
+      return `<img class="card-image" src="${CALENDRIER.dossierImages || ""}${photo}" alt="${legende}${numero}">`;
+    });
     actionHtml = `
       <figure class="card-photo a-reveler" hidden>
-        <img class="card-image" src="${CALENDRIER.dossierImages || ""}${surprise.image}" alt="${surprise.legende || ""}">
-        ${surprise.legende ? `<figcaption>${surprise.legende}</figcaption>` : ""}
+        ${photos.length > 1 ? carrouselHtml(balisesImg) : balisesImg[0]}
+        ${legende ? `<figcaption>${legende}</figcaption>` : ""}
       </figure>
       ${boutonReveler}`;
   } else if (surprise.playlist) {
@@ -173,11 +205,67 @@ function ouvrirCase(jour, bouton) {
     });
   }
 
+  const carrousel = contenu.querySelector(".carrousel");
+  if (carrousel) activerCarrousel(carrousel);
+
   if (surprise.jeu) {
     arreterJeu = JEUX[surprise.jeu](contenu.querySelector(".game")) || null;
   }
 
   dessinerGrille();
+}
+
+/* ---------- Carrousel de photos ---------- */
+
+/* Les photos défilent côte à côte : on glisse du doigt, ou on utilise les flèches. */
+function carrouselHtml(balisesImg) {
+  return `
+    <div class="carrousel">
+      <div class="carrousel-piste">
+        ${balisesImg.map((img) => `<div class="carrousel-diapo">${img}</div>`).join("")}
+      </div>
+      <button type="button" class="carrousel-fleche precedente" aria-label="Photo précédente">‹</button>
+      <button type="button" class="carrousel-fleche suivante" aria-label="Photo suivante">›</button>
+      <div class="carrousel-points" aria-hidden="true">${balisesImg.map(() => "<span></span>").join("")}</div>
+    </div>`;
+}
+
+function activerCarrousel(carrousel) {
+  const piste = carrousel.querySelector(".carrousel-piste");
+  const points = carrousel.querySelectorAll(".carrousel-points span");
+  const precedente = carrousel.querySelector(".precedente");
+  const suivante = carrousel.querySelector(".suivante");
+
+  // Tant que les photos sont cachées, la piste n'a pas de largeur : on est sur la 1re.
+  const indexActuel = () => (piste.clientWidth ? Math.round(piste.scrollLeft / piste.clientWidth) : 0);
+
+  // Photo visée par les flèches pendant le défilement (pour enchaîner plusieurs clics rapides).
+  let cible = null;
+
+  function allerA(index) {
+    cible = Math.max(0, Math.min(points.length - 1, index));
+    piste.scrollTo({ left: cible * piste.clientWidth, behavior: "smooth" });
+    mettreAJour();
+  }
+
+  function mettreAJour() {
+    const index = cible ?? indexActuel();
+    points.forEach((point, n) => point.classList.toggle("actif", n === index));
+    precedente.disabled = index === 0;
+    suivante.disabled = index === points.length - 1;
+  }
+
+  function auDefilement() {
+    // Arrivé sur la photo visée (ou défilement au doigt) : on suit à nouveau la position réelle.
+    if (cible !== null && Math.abs(piste.scrollLeft - cible * piste.clientWidth) < 2) cible = null;
+    mettreAJour();
+  }
+
+  precedente.addEventListener("click", () => allerA((cible ?? indexActuel()) - 1));
+  suivante.addEventListener("click", () => allerA((cible ?? indexActuel()) + 1));
+  piste.addEventListener("scroll", auDefilement, { passive: true });
+  piste.addEventListener("touchstart", () => { cible = null; }, { passive: true });
+  mettreAJour();
 }
 
 /* ---------- Playlist (Deezer / Spotify) ---------- */

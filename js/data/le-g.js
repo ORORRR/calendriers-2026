@@ -8,11 +8,16 @@
      bouton : texte du bouton
      lien   : URL de la vidéo, ouverte par le bouton  ← à remplacer (Rickroll en attendant)
      image  : OU une photo (rangée dans img/le-g/), révélée dans la carte quand on clique le bouton
-     legende: (optionnel, avec une photo) petit texte affiché sous la photo
+     images : OU plusieurs photos, affichées en carrousel (flèches / glisser du doigt)
+     legende: (optionnel, avec une ou des photos) petit texte affiché sous la photo,
+              commun à toutes les photos du carrousel
 
-   Un jour a soit une vidéo (lien), soit une photo (image), pas les deux.
+   Un jour a soit une vidéo (lien), soit une photo (image), soit un carrousel (images).
    Exemple d'un jour avec une photo :
      5: { type: "cadeau", titre: "Paf", texte: "Surprise du 5 décembre", bouton: "Ouvrir", image: "jour5.jpg", legende: "Petit texte sous la photo" },
+   Exemple d'un jour avec un carrousel :
+     10: { type: "video", titre: "Bam", texte: "Surprise du 10 décembre", bouton: "Ouvrir", legende: "Légende commune",
+           images: ["jour10-a.jpeg", "jour10-b.jpeg", "jour10-c.png"] },
    ========================================================= */
 
 const VIDEO_A_REMPLACER = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
@@ -55,8 +60,9 @@ const CALENDRIER = {
     6:  { type: "lune",    titre: "Pouf",  texte: "Surprise du 6 décembre",     bouton: "Ouvrir", image: "jour6.gif" , legende: "Ca triche au bac (ou au MST)..." },
     7:  { type: "musique", titre: "Bim",   texte: "Surprise du 7 décembre",     bouton: "Ouvrir",  image: "jour7.jpeg" , legende: "Reconversion McChef" },
     8:  { type: "fusee",   titre: "Zoum",  texte: "Surprise du 8 décembre",     bouton: "Ouvrir",image: "jour8.jpeg" , legende: "En battle avec Tony" },
-    9:  { type: "flocon",  titre: "Boum",  texte: "Surprise du 9 décembre",     bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
-    10: { type: "video",   titre: "Bam",   texte: "Surprise du 10 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    9:  { type: "flocon",  titre: "Boum",  texte: "Surprise du 9 décembre",     bouton: "Ouvrir", image: "jour9.jpeg", legende: "A Fort Boyard" },
+    10: { type: "video",   titre: "Bam",   texte: "Surprise du 10 décembre",    bouton: "Ouvrir", legende: "Le G à la page",
+          images: ["jour10-a.jpeg", "jour10-b.jpeg", "jour10-c.jpeg", "jour10-d.png", "jour10-e.png", "jour10-f.png"] },
     11: { type: "etoile",  titre: "Wahou", texte: "Surprise du 11 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     12: { type: "cadeau",  titre: "Tadaa", texte: "Surprise du 12 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     13: { type: "lune",    titre: "Paf",   texte: "Surprise du 13 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },

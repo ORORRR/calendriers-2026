@@ -30,6 +30,18 @@ img/memory/            photos des personnages du memory (noms dans memory-couple
 Créer `js/games/mon-jeu.js` (`JEUX.monJeu = function (zone) { … }`), ajouter sa balise `<script>`
 dans la page HTML du calendrier, puis l’utiliser dans son fichier de contenu avec `jeu: "monJeu"`.
 
+## Mettre plusieurs photos sur un jour (carrousel)
+
+Dans un fichier de contenu, utiliser `images` (une liste) au lieu de `image` :
+
+```js
+10: { titre: "Bam", texte: "", bouton: "Ouvrir", legende: "Légende commune à toutes les photos",
+      images: ["jour10-a.jpeg", "jour10-b.jpeg", "jour10-c.png"] },
+```
+
+Le bouton « Ouvrir » révèle les photos ; on passe de l’une à l’autre en glissant du doigt ou avec les flèches.
+Les photos sont cherchées dans le `dossierImages` du calendrier (ex. `img/le-g/`).
+
 ## Partager une playlist (Deezer / Spotify)
 
 Dans n’importe quel fichier de contenu, ajouter `playlist` à un jour :
@@ -45,6 +57,35 @@ Dans n’importe quel fichier de contenu, ajouter `playlist` à un jour :
 Le bouton « Ouvrir » fait alors apparaître un bouton Deezer et un bouton Spotify, chacun avec son logo.
 Un seul des deux liens suffit : seul le bouton correspondant s’affiche.
 Le `texte` de la playlist (optionnel) apparaît en dessous des boutons, après le clic.
+
+## Être prévenue quand une case est ouverte (Google Sheet + mail)
+
+Chaque ouverture de case (y compris les réouvertures) ajoute une ligne dans un Google Sheet
+(date, calendrier, jour, 1re ouverture ou non, type d’appareil) et envoie un mail.
+Rien n’est envoyé en mode `#preview`, ni pour un clic sur une case encore verrouillée.
+
+Mise en place (une seule fois, valable pour les trois calendriers) :
+
+1. Créer un Google Sheet vide (ex. « Suivi calendriers »).
+2. Dans le Sheet : *Extensions → Apps Script*. Effacer le code présent, coller tout le contenu
+   de `outils/suivi-google-sheet.gs`, puis enregistrer (💾).
+3. Dans la liste des fonctions en haut, choisir `tester` puis *▶ Exécuter*. Google demande des
+   autorisations : *Examiner les autorisations* → votre compte → *Paramètres avancés* →
+   *Accéder au projet (non sécurisé)* → *Autoriser*. Une ligne de test doit apparaître dans le
+   Sheet et un mail arriver (on peut ensuite supprimer la ligne de test, **pas** la ligne d’en-tête).
+4. *Déployer → Nouveau déploiement* → roue dentée → *Application Web*.
+   - *Exécuter en tant que* : **Moi**
+   - *Qui a accès* : **Tout le monde**
+   → *Déployer*, puis copier l’**URL de l’application Web** (elle finit par `/exec`).
+5. Coller cette URL dans `js/app.js` : `const URL_SUIVI = "https://script.google.com/macros/s/…/exec";`
+   puis remettre le site en ligne.
+
+Pour ne recevoir un mail qu’à la 1re ouverture d’une case (les réouvertures restant notées dans
+le Sheet) : mettre `MAIL_A_CHAQUE_OUVERTURE = false` dans le script. Après toute modification du
+script : *Déployer → Gérer les déploiements* → ✏️ → *Version : Nouvelle version* → *Déployer*
+(l’URL ne change pas).
+
+Pour ajouter un calendrier au suivi : ajouter sa `cleStockage` dans `NOMS` en haut du script.
 
 ## Tester en local
 
