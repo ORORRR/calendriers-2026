@@ -628,25 +628,6 @@ main {
   text-align: center;
 }
 
-/* Paillettes de fin de partie */
-.memory-paillettes {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.memory-paillettes span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: scale(0);
-}
-
-.memory-paillettes .etoile {
-  line-height: 1;
-}
-
 .card .memory-status {
   min-height: 2.6em; /* évite que la grille saute quand le texte change */
 }

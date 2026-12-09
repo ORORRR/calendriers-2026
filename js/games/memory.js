@@ -91,7 +91,6 @@ JEUX.memory = function (zone) {
   }
 
   function terminer() {
-    paillettes();
     statut.textContent = `Bravo, ${essais} essais ♥`;
     const rejouer = document.createElement("button");
     rejouer.type = "button";
@@ -99,71 +98,6 @@ JEUX.memory = function (zone) {
     rejouer.textContent = "Rejouer";
     rejouer.addEventListener("click", () => JEUX.memory(zone));
     zone.appendChild(rejouer);
-  }
-
-  /* ---------- Paillettes de fin : elles jaillissent du centre puis retombent ----------
-     Si le téléphone demande moins d'animations, elles scintillent sur place à la place. */
-
-  function paillettes() {
-    const couche = document.createElement("div");
-    couche.className = "memory-paillettes";
-    zone.querySelector(".memory-zone").appendChild(couche);
-
-    const couleurs = ["var(--gold)", "var(--accent)", "var(--glow-1)", "var(--glow-2)", "#fff"];
-
-    for (let i = 0; i < 90; i++) {
-      const p = document.createElement("span");
-      if (i < 16) {
-        // Quelques étoiles ✦
-        p.textContent = "✦";
-        p.className = "etoile";
-        p.style.color = auHasard(couleurs);
-        p.style.fontSize = `${14 + Math.random() * 10}px`;
-      } else {
-        // Paillettes : petits ronds ou petits rectangles
-        const taille = 6 + Math.random() * 6;
-        p.style.width = `${taille}px`;
-        p.style.height = `${Math.random() < 0.5 ? taille : taille / 2}px`;
-        p.style.background = auHasard(couleurs);
-        if (Math.random() < 0.5) p.style.borderRadius = "50%";
-      }
-      couche.appendChild(p);
-
-      if (moinsDeMouvement) {
-        // Version douce : dispersées sur la grille, elles s'allument puis s'éteignent
-        p.style.left = `${Math.random() * 100}%`;
-        p.style.top = `${Math.random() * 100}%`;
-        p.style.transform = "none";
-        p.animate(
-          [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }],
-          { duration: 1800, delay: Math.random() * 400, fill: "both" }
-        );
-        continue;
-      }
-
-      const angle = Math.random() * Math.PI * 2;
-      const distance = 60 + Math.random() * 140;
-      const dx = Math.cos(angle) * distance;
-      const dy = Math.sin(angle) * distance - 40; // un peu vers le haut
-      const tour = Math.random() * 720 - 360;
-
-      // Jaillit vite, flotte en retombant, puis s'efface à la toute fin
-      p.animate(
-        [
-          { transform: "translate(0px, 0px) rotate(0deg) scale(0)", easing: "cubic-bezier(.1, .8, .3, 1)" },
-          { transform: `translate(${dx}px, ${dy}px) rotate(${tour / 2}deg) scale(1)`, offset: 0.3, easing: "ease-in" },
-          { transform: `translate(${dx * 1.1}px, ${dy + 70}px) rotate(${tour * 0.8}deg) scale(.9)`, opacity: 1, offset: 0.8 },
-          { transform: `translate(${dx * 1.15}px, ${dy + 100}px) rotate(${tour}deg) scale(.7)`, opacity: 0 },
-        ],
-        {
-          duration: 1600 + Math.random() * 800,
-          delay: Math.random() * 150,
-          fill: "forwards",
-        }
-      );
-    }
-
-    setTimeout(() => couche.remove(), 2800);
   }
 
   /* ---------- Loupe : la carte grandit depuis sa place, puis y retourne ---------- */
