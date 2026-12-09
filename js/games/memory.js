@@ -101,11 +101,10 @@ JEUX.memory = function (zone) {
     zone.appendChild(rejouer);
   }
 
-  /* ---------- Paillettes de fin : elles jaillissent du centre puis retombent ---------- */
+  /* ---------- Paillettes de fin : elles jaillissent du centre puis retombent ----------
+     Si le téléphone demande moins d'animations, elles scintillent sur place à la place. */
 
   function paillettes() {
-    if (moinsDeMouvement) return;
-
     const couche = document.createElement("div");
     couche.className = "memory-paillettes";
     zone.querySelector(".memory-zone").appendChild(couche);
@@ -130,6 +129,18 @@ JEUX.memory = function (zone) {
       }
       couche.appendChild(p);
 
+      if (moinsDeMouvement) {
+        // Version douce : dispersées sur la grille, elles s'allument puis s'éteignent
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.top = `${Math.random() * 100}%`;
+        p.style.transform = "none";
+        p.animate(
+          [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }],
+          { duration: 1800, delay: Math.random() * 400, fill: "both" }
+        );
+        continue;
+      }
+
       const angle = Math.random() * Math.PI * 2;
       const distance = 60 + Math.random() * 140;
       const dx = Math.cos(angle) * distance;
@@ -139,7 +150,7 @@ JEUX.memory = function (zone) {
       // Jaillit vite, flotte en retombant, puis s'efface à la toute fin
       p.animate(
         [
-          { transform: "translate(0, 0) rotate(0) scale(0)", easing: "cubic-bezier(.1, .8, .3, 1)" },
+          { transform: "translate(0px, 0px) rotate(0deg) scale(0)", easing: "cubic-bezier(.1, .8, .3, 1)" },
           { transform: `translate(${dx}px, ${dy}px) rotate(${tour / 2}deg) scale(1)`, offset: 0.3, easing: "ease-in" },
           { transform: `translate(${dx * 1.1}px, ${dy + 70}px) rotate(${tour * 0.8}deg) scale(.9)`, opacity: 1, offset: 0.8 },
           { transform: `translate(${dx * 1.15}px, ${dy + 100}px) rotate(${tour}deg) scale(.7)`, opacity: 0 },
