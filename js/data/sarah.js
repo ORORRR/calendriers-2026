@@ -21,7 +21,7 @@ const RAGOT = {
 
 const CALENDRIER = {
   annee: 2026,
-  heureOuverture: 7, // les cases s'ouvrent le jour J à partir de cette heure
+  heureOuverture: 17, // les cases s'ouvrent le jour J à partir de cette heure
   cleStockage: "avent-sarah", // différente pour chaque calendrier
 
   libelleJour: "Ragot n°{jour}",
