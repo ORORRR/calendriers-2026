@@ -52,7 +52,7 @@ const CALENDRIER = {
     7:  { titre: "Jour 7", texte: "", lien: "https://www.instagram.com/reel/DZ3fkjwBNnC/" , bouton: "Ouvrir"},
     8:  { titre: "Jour 8", texte: "", bouton: "Ouvrir", image: "jour8.jpeg"},
     9:  { titre: "Jour 9", texte: "Mini jeu : MEMORY\nRetrouve les couples lesbiens ! ", bouton: "Ouvrir", jeu: "memory" },
-    10: { titre: "Jour 10", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
+    10: { titre: "Jour 10", texte: "", bouton: "Ouvrir", lien:"https://www.instagram.com/p/DDRvTXKJedo/?img_index=5&bqrl=ZTJ3M3dwaDJoMjNv"  },
     11: { titre: "Jour 11", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
     12: { titre: "Jour 12", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir", jeu: "quiz" },
     13: { titre: "Jour 13", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
