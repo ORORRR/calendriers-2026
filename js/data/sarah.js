@@ -52,7 +52,7 @@ const CALENDRIER = {
     7:  { ...RAGOT, lien: VIDEO_A_REMPLACER , texte : "Soucis technique le ragot n'est pas encore disponible, revient plus tard", bouton: "Pour patienter..." },
     8:  { ...RAGOT, lien: "https://youtu.be/WuPx2sX0Fy0" },
     9:  { ...RAGOT, lien: "https://youtu.be/p3EOZU5PZ0U" },
-    10: { ...RAGOT, lien: VIDEO_A_REMPLACER , texte : "Soucis technique le ragot n'est pas encore disponible, revient plus tard", bouton: "Pour patienter...",  heure:21 },
+    10: { ...RAGOT, lien: "https://youtu.be/rR8g2lvbhO4" },
     11: { ...RAGOT, lien: VIDEO_A_REMPLACER , texte : "Soucis technique le ragot n'est pas encore disponible, revient plus tard", bouton: "Pour patienter..." },
     12: { ...RAGOT, lien: VIDEO_A_REMPLACER , texte : "Soucis technique le ragot n'est pas encore disponible, revient plus tard", bouton: "Pour patienter..." },
     13: { ...RAGOT, lien: VIDEO_A_REMPLACER , texte : "Soucis technique le ragot n'est pas encore disponible, revient plus tard", bouton: "Pour patienter..." },
