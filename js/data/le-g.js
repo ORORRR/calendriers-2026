@@ -24,7 +24,7 @@ const VIDEO_A_REMPLACER = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
 const CALENDRIER = {
   annee: 2026,
-  heureOuverture: 7, // les cases s'ouvrent le jour J à partir de cette heure
+  heureOuverture: 14, // les cases s'ouvrent le jour J à partir de cette heure
   cleStockage: "avent-le-g", // différente pour chaque calendrier
   dossierImages: "img/le-g/", // où sont rangées les photos des jours
 
