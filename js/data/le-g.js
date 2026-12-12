@@ -24,7 +24,7 @@ const VIDEO_A_REMPLACER = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
 const CALENDRIER = {
   annee: 2026,
-  heureOuverture: 14, // les cases s'ouvrent le jour J à partir de cette heure
+  heureOuverture: 9, // les cases s'ouvrent le jour J à partir de cette heure
   cleStockage: "avent-le-g", // différente pour chaque calendrier
   dossierImages: "img/le-g/", // où sont rangées les photos des jours
 
@@ -64,7 +64,7 @@ const CALENDRIER = {
     10: { type: "video",   titre: "Bam",   texte: "Surprise du 10 décembre",    bouton: "Ouvrir", legende: "Le G à la page",
           images: ["jour10-a.jpeg", "jour10-b.jpeg", "jour10-c.jpeg", "jour10-d.png", "jour10-e.png", "jour10-f.png"] },
     11: { type: "etoile",  titre: "Wahou", texte: "Surprise du 11 décembre",    bouton: "Ouvrir", image: "jour11.gif" , legende: "Whouuuuuu !" },
-    12: { type: "cadeau",  titre: "Tadaa", texte: "Surprise du 12 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    12: { type: "cadeau",  titre: "Tadaa", texte: "Surprise du 12 décembre",    bouton: "Ouvrir", image: "jour12.jpg", legende: "Tu tires ou tu pointes ?" },
     13: { type: "lune",    titre: "Paf",   texte: "Surprise du 13 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     14: { type: "sapin",   titre: "Pouf",  texte: "Surprise du 14 décembre",    bouton: "Ouvrir", image: "jour14.png" , legende: "Bras de fer avec Federer" },
     15: { type: "musique", titre: "Bim",   texte: "Surprise du 15 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
