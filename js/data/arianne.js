@@ -54,7 +54,7 @@ const CALENDRIER = {
     9:  { titre: "Jour 9", texte: "Mini jeu : MEMORY\nRetrouve les couples lesbiens ! ", bouton: "Ouvrir", jeu: "memory" },
     10: { titre: "Jour 10", texte: "", bouton: "Ouvrir", lien:"https://www.instagram.com/p/DDRvTXKJedo"  },
     11: { titre: "Jour 11", texte: "", bouton: "Ouvrir", lien:"https://www.instagram.com/reel/DcOd6TUJie-" },
-    12: { titre: "Jour 12", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir", jeu: "quiz" },
+    12: { titre: "Jour 12", texte: "", bouton: "Ouvrir", lien: "https://www.instagram.com/p/DgTK2q_yTc_"},
     13: { titre: "Jour 13", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir" },
     14: { titre: "Jour 14", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir"},
     15: { titre: "Jour 15", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir"},
