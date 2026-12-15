@@ -67,7 +67,7 @@ const CALENDRIER = {
     12: { type: "cadeau",  titre: "Tadaa", texte: "Surprise du 12 décembre",    bouton: "Ouvrir", image: "jour12.jpg", legende: "Tu tires ou tu pointes ?" },
     13: { type: "lune",    titre: "Paf",   texte: "Surprise du 13 décembre",    bouton: "Ouvrir",  image: "jour13.GIF", legende: "ACAB" },
     14: { type: "sapin",   titre: "Pouf",  texte: "Surprise du 14 décembre",    bouton: "Ouvrir", image: "jour14.JPG" , legende: "Bras de fer avec le goat !" },
-    15: { type: "musique", titre: "Bim",   texte: "Surprise du 15 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    15: { type: "musique", titre: "Bim",   texte: "Surprise du 15 décembre",    bouton: "Ouvrir", image: "jour15.jpg" , legende: "Sous l'océan ! 🎵🎵🎵" },
     16: { type: "fusee",   titre: "Zoum",  texte: "Surprise du 16 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     17: { type: "flocon",  titre: "Boum",  texte: "Surprise du 17 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     18: { type: "video",   titre: "Bam",   texte: "Surprise du 18 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
