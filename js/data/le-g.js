@@ -24,7 +24,7 @@ const VIDEO_A_REMPLACER = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
 const CALENDRIER = {
   annee: 2026,
-  heureOuverture: 14, // les cases s'ouvrent le jour J à partir de cette heure
+  heureOuverture: 9, // les cases s'ouvrent le jour J à partir de cette heure
   cleStockage: "avent-le-g", // différente pour chaque calendrier
   dossierImages: "img/le-g/", // où sont rangées les photos des jours
 
@@ -77,7 +77,7 @@ const CALENDRIER = {
     19: { type: "etoile",  titre: "Wahou", texte: "Surprise du 19 décembre",    bouton: "Ouvrir", image: "jour19.jpeg", legende:"C'est mon dernier mot Jean-Pierre" },
     20: { type: "cadeau",  titre: "Tadaa", texte: "Surprise du 20 décembre",    bouton: "Ouvrir",  images: ["jour20-a.gif", "jour20-b.gif"], legend:"Ca glisse!" },
     21: { type: "lune",    titre: "Paf",   texte: "Surprise du 21 décembre",    bouton: "Ouvrir", legende:"Le match de l'année", images: ["jour21-a.jpeg", "jour21-b.jpeg", "jour21-c.jpeg", "jour21-d.jpeg", "jour21-e.jpeg", "jour21-f.jpeg","jour21-g.jpeg","jour21-h.jpeg", "jour21-i.jpeg", "jour21-j.jpeg"] },
-    22: { type: "musique", titre: "Pouf",  texte: "Surprise du 22 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
+    22: { type: "musique", titre: "Pouf",  texte: "Surprise du 22 décembre",    bouton: "Ouvrir", images: ["jour22-a.png", "jour22-b.png","jour22-b.png","jour22-b.png","jour22-b.png","jour22-b.png", "jour22-c.png"], legend:"Bon appétit !" },
     23: { type: "fusee",   titre: "Bim",   texte: "Surprise du 23 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
     24: { type: "sapin",   titre: "Zoum",  texte: "Surprise du 24 décembre",    bouton: "Ouvrir", lien: VIDEO_A_REMPLACER },
   },
