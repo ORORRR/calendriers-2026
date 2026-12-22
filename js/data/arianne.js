@@ -58,12 +58,12 @@ const CALENDRIER = {
     13: { titre: "Jour 13", texte: "", bouton: "Ouvrir", lien :"https://www.instagram.com/reel/DKAFuJ2RCzT/?lqvp=MXc1cmp5eTl2NTFodQ==" },
     14: { titre: "Jour 14", texte: "", bouton: "Ouvrir", lien:"https://www.instagram.com/reel/DPhdxFjCfYf/?bqrl=MWhidWYxZGRhYjNoZw=="},
     15: { titre: "Jour 15", texte: "", bouton: "Ouvrir", lien:"https://www.instagram.com/reel/DNLn6RAJiSO/?fqnt=eXV5MDlienMzYjZw"},
-    16: { titre: "Jour 16", texte: "", bouton: "Ouvrir", lien:"https://www.instagram.com/reel/DeTPrMku4nH/?cnvx=MW13aHNwOHphc3UzZw==" }, // ou image
-    17: { titre: "Jour 17", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir"}, // image : a flower for you cus i like your butt
+    16: { titre: "Jour 16", texte: "", bouton: "Ouvrir", lien:"https://www.instagram.com/reel/DeTPrMku4nH/?cnvx=MW13aHNwOHphc3UzZw==" },
+    17: { titre: "Jour 17", texte: "", bouton: "Ouvrir", image: "jour17.JPEG"},
     18: { titre: "Jour 18", texte: "", bouton: "Ouvrir", lien:"https://www.instagram.com/reel/DK3KPl-Pzkq/?avpt=MWxhM3d0ZGk5OWVmMA==" },
     19: { titre: "Jour 19", texte: "", bouton: "Ouvrir", lien:"https://www.instagram.com/reel/DfYNCA2CKZE/?hvrq=dGo2dXQ3ZDlldnR0"},
     20: { titre: "Jour 20", texte: "", bouton: "Ouvrir", lien:"https://www.instagram.com/reel/De5WQfgzMdb/?knvt=MXRpNnM0bDducXBq" },
-    21: { titre: "Jour 21", texte: "Le contenu n'est pas encore disponible, revient plus tard", bouton: "Ouvrir"}, // image chocolat chaud
+    21: { titre: "Jour 21", texte: "", bouton: "Ouvrir", image: "jour21.JPEG"},
     22: { titre: "Jour 22", texte: "", bouton: "Ouvrir", playlist: {
           texte: "",
           deezer: "https://link.deezer.com/s/35ja5wvH4h5q0i1qMi785"
